@@ -34,7 +34,7 @@ The project dashboard is hosted through Streamlit Community Cloud.
 
 To access the dashboard, visit the deployed Streamlit application:
 
-[Insert Streamlit Dashboard URL]
+https://info450-grouptexas-hn3okmf9me7xbmhkapjkdc.streamlit.app/
 
 The dashboard allows users to explore flight delays and cancellations across four major Texas airports: DFW, IAH, AUS, and SAT.
 
