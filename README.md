@@ -28,28 +28,21 @@ src/
   time_analysis.py
 ```
 
-## Setup
-Use Python 3.10 or newer. From the repository folder, install the packages with:
-```bash
-pip install -r requirements.txt
-```
+## Running the Dashboard
 
-## Run the notebook
-Open `project.ipynb` in Jupyter Notebook or JupyterLab. Run all cells from top to bottom. The notebook reads the files from the relative `data/` folder and saves the cleaned dataset to `data/flights_clean.csv`.
+The project dashboard is hosted through Streamlit Community Cloud.
 
-## Run the Streamlit dashboard
-From the repository folder, run:
-```bash
-streamlit run app.py
-```
-The dashboard includes filters for origin airport, airline, and date range. The charts and summary tables update based on the selected filters.
+To access the dashboard, visit the deployed Streamlit application:
 
-## Definitions used
-- Completed flight: Cancelled = 0 and Diverted = 0.
-- On-time arrival: ArrDel15 = 0 among completed flights.
-- Cancellation and diversion rates: calculated across all scheduled flights.
-- Arrival-delay statistics: use ArrDelay as recorded, including negative values for early arrivals.
-- Delay concentration: uses `max(ArrDelay, 0)` so early arrivals contribute zero positive delay minutes.
+[Insert Streamlit Dashboard URL]
 
-## Data note
-The original regional CSV is retained unchanged. `flights_clean.csv` contains exact duplicates removed, lookup merges, and derived columns used by the analysis and app.
+The dashboard allows users to explore flight delays and cancellations across four major Texas airports: DFW, IAH, AUS, and SAT.
+
+## Project Files
+
+- `app.py`: Streamlit dashboard application.
+- `project.ipynb`: Data cleaning, exploration, statistical analysis, and project evaluation.
+- `data/`: Original and cleaned flight datasets and lookup files.
+- `src/`: Supporting Python analysis modules.
+- `requirements.txt`: Required Python libraries.
+- `final_presentation.pdf`: Final project presentation.
