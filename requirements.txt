@@ -4,3 +4,7 @@ matplotlib
 openpyxl
 jupyter
 scipy
+streamlit
+plotly
+nbformat
+nbclient
