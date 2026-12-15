@@ -1,3 +1,13 @@
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+from pathlib import Path
+
+st.set_page_config(
+    page_title="Texas Flight Analysis",
+    layout="wide"
+)
+
 left, right = st.columns(2)
 with left:
     if len(completed):
