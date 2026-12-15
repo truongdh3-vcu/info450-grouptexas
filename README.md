@@ -45,4 +45,3 @@ The dashboard allows users to explore flight delays and cancellations across fou
 - `data/`: Original and cleaned flight datasets and lookup files.
 - `src/`: Supporting Python analysis modules.
 - `requirements.txt`: Required Python libraries.
-- `final_presentation.pdf`: Final project presentation.
