@@ -1,115 +1,55 @@
+# INFO 450 - Cleared for Departure? Flight Delays and Cancellations in Texas
 
-# Cleared for Departure? Flight Delays and Cancellations in Texas
+## Team
+- Andrea Atoa Ortiz
+- Nahom Ghiorghis
+- Nathnael Abraham
+- Danny Truong
 
-## Project Overview
+## Project overview
+This project analyzes a sample of 60,000 scheduled departures from four Texas airports (DFW, IAH, AUS, and SAT) between August 2025 and July 2026. The data comes from the U.S. Bureau of Transportation Statistics Reporting Carrier On-Time Performance database. The analysis compares airport reliability, delay concentration by route, timing patterns, and airline reliability.
 
-This project analyzes flight delays, cancellations, and overall flight reliability across four major Texas airports. The goal is to identify patterns in flight delays and compare the reliability of different airports and airlines.
-
-The project uses flight data from the U.S. Bureau of Transportation Statistics (BTS) Reporting Carrier On-Time Performance database.
-
-## Team Information
-
-- **Course:** INFO 450
-- **Semester:** Fall 2026
-- **Region:** Texas
-- **Team:** Group Texas
-- **Team Members:**
-  - Nathnael Abraham
-  - Andrea Ortiz
-  - Nahom Ghiorghis
-  - Danny Truong
-
-## Airports Included
-
-The analysis focuses on these four Texas airports:
-
-- Dallas/Fort Worth International Airport (DFW)
-- George Bush Intercontinental Airport (IAH)
-- Austin-Bergstrom International Airport (AUS)
-- San Antonio International Airport (SAT)
-
-## Dataset
-
-The dataset contains 60,000 sampled flight records covering August 2025 through July 2026.
-
-Additional lookup files include:
-- `carriers.csv`: Airline names and carrier types.
-- `airports.csv`: Airport names, cities, and states.
-- `Flight_Data_Dictionary.xlsx`: Descriptions of the dataset columns.
-
-## Project Structure
-
+## Repository structure
 ```text
-Texas-Flight-Analysis/
-│
-├── README.md
-├── requirements.txt
-├── project.ipynb
-├── app.py
-│
-├── src/
-│   ├── data_profile.py
-│   ├── prepare_data.py
-│   ├── airport_analysis.py
-│   └── time_analysis.py
-│
-└── data/
-    ├── flights_Texas.csv
-    ├── carriers.csv
-    ├── airports.csv
-    └── flights_clean.csv
+README.md
+requirements.txt
+project.ipynb
+app.py
+data/
+  flights_Texas.csv
+  flights_clean.csv
+  carriers.csv
+  airports.csv
+src/
+  __init__.py
+  airport_analysis.py
+  data_profile.py
+  prepare_data.py
+  time_analysis.py
 ```
 
-## How to Run the Project
-
-### 1. Clone the repository
-
-```bash
-git clone (https://github.com/truongdh3-vcu/info450-texas)
-```
-
-### 2. Open the project folder
-
-```bash
-cd info450-grouptexas
-```
-
-### 3. Install the required packages
-
+## Setup
+Use Python 3.10 or newer. From the repository folder, install the packages with:
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Jupyter Notebook
+## Run the notebook
+Open `project.ipynb` in Jupyter Notebook or JupyterLab. Run all cells from top to bottom. The notebook reads the files from the relative `data/` folder and saves the cleaned dataset to `data/flights_clean.csv`.
 
-```bash
-jupyter notebook project.ipynb
-```
-
-### 5. Run the Streamlit Application
-
-Once the application is completed, run:
-
+## Run the Streamlit dashboard
+From the repository folder, run:
 ```bash
 streamlit run app.py
 ```
+The dashboard includes filters for origin airport, airline, and date range. The charts and summary tables update based on the selected filters.
 
-## Project Progress
+## Definitions used
+- Completed flight: Cancelled = 0 and Diverted = 0.
+- On-time arrival: ArrDel15 = 0 among completed flights.
+- Cancellation and diversion rates: calculated across all scheduled flights.
+- Arrival-delay statistics: use ArrDelay as recorded, including negative values for early arrivals.
+- Delay concentration: uses `max(ArrDelay, 0)` so early arrivals contribute zero positive delay minutes.
 
-The project follows the six phases of the CRISP-DM process:
-
-- **Phase 1:** Business Understanding
-- **Phase 2:** Data Understanding
-- **Phase 3:** Data Preparation
-- **Phase 4:** Exploratory Data Analysis
-- **Phase 5:** Evaluation
-- **Phase 6:** Deployment
-
-For the In-Progress Review, Phases 1–3 are completed and Phase 4 is underway. The Streamlit application will be developed during Phase 6.
-
-## Data Source
-
-U.S. Bureau of Transportation Statistics (BTS)  
-Reporting Carrier On-Time Performance Database
-
-https://www.transtats.bts.gov/
+## Data note
+The original regional CSV is retained unchanged. `flights_clean.csv` contains exact duplicates removed, lookup merges, and derived columns used by the analysis and app.
